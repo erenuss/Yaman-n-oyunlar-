@@ -1,0 +1,78 @@
+{
+  "version": "52fd3e919f24e4aec3f225fc989510096d6e3519",
+  "format": "gzip",
+  "bytes": 9556549,
+  "sha256": "ed03515bb4ac0ea36300213d467aa1ef3d165fcca0a516298700682cb12f7fb0",
+  "parts": [
+    {
+      "path": "game.00.bin",
+      "bytes": 262144,
+      "sha256": "18d5f97d5994567adfedbee5785f185aa1b49b9c0d93ab2c709a39a54e26de0f"
+    },
+    {
+      "path": "game.01.bin",
+      "bytes": 262144,
+      "sha256": "0d24b1b418f63f84fdf02847ea62ed04cc104036a14eaa71a39ae75bbe64046d"
+    },
+    {
+      "path": "game.02.bin",
+      "bytes": 262144,
+      "sha256": "fac38914c4ff5351cac5feae7bb0ad9a534a8393d23c6fce41105dbd2762f17c"
+    },
+    {
+      "path": "game.03.bin",
+      "bytes": 262144,
+      "sha256": "0c2636beb3449b6106c46cfebc9f42d08488a29e0d39f389dbc6ce7095e4d271"
+    },
+    {
+      "path": "game.04.bin",
+      "bytes": 262144,
+      "sha256": "adba3286134e0aef248df79299231678cb9826ab0c8cd98404ad155b94539b36"
+    },
+    {
+      "path": "game.05.bin",
+      "bytes": 262144,
+      "sha256": "30b870816e5f5a8a1aad96287c99269c7dd1255e4669df43bf2467987a8b58ee"
+    },
+    {
+      "path": "game.06.bin",
+      "bytes": 262144,
+      "sha256": "1017674e77d26e9b73f496e1c375c8bba9bcd03bfcd87b3317ac8db06ec25ddc"
+    },
+    {
+      "path": "game.07.bin",
+      "bytes": 262144,
+      "sha256": "0c855e9ce8b45dbeeb4462130b99ef28143ab62057e4187bceaf98f58a944f3e"
+    },
+    {
+      "path": "game.08.bin",
+      "bytes": 262144,
+      "sha256": "ab4bd46265f4fecc5359e6662507b9b79fbb09ffc5a642fa62593f434bc57934"
+    },
+    {
+      "path": "game.09.bin",
+      "bytes": 262144,
+      "sha256": "1468c043123561b66b5352cb16cf1b4b2d21bb241aab7e5ab435a50a8627439e"
+    },
+    {
+      "path": "game.10.bin",
+      "bytes": 262144,
+      "sha256": "9418c2a8922b66d69a9ff1ab3a11867726cb05addd65603153e4bbf035c3e9d3"
+    },
+    {
+      "path": "game.11.bin",
+      "bytes": 262144,
+      "sha256": "89fa879441debbd5a38a7bf8043d50a426abea0fefcfc586e990460e4eddec25"
+    },
+    {
+      "path": "game.12.bin",
+      "bytes": 262144,
+      "sha256": "8da4c3e1dc4b91d60c2a59dded18e7c481f1dcb0ec42650a2154f2dec502e0b6"
+    },
+    {
+      "path": "game.13.bin",
+      "bytes": 8225,
+      "sha256": "6d87827576f6fae3fc8d80834564cae8cb71a86cd705eeb38762448417f42720"
+    }
+  ]
+}
