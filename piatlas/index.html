@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e18">
+  <meta name="description" content="Bir sayı dizisinin π içindeki yerini bul ve etkileşimli spiral üzerinde keşfet.">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADdklEQVR4nO1bz08TQRT+tgVKS2kXCJUW1FKBRiORRFMxMYg3iUe8k3jCkx40Hk1M5OI/oCfjkTvRxLORxEQSfxwEgx5MCBT5UazQikYPZsfuj9nO7s6w7Ha/077dvul733xvZrqdAQI0NiS7jqenp/7wDMQpPjx6aisXS06HLWkarJDB9EGjxFdfvrUSk3D0XDyju8dCRN0P1CZ/2JKmoZaMeiSEzB56MXlAHWu9sqWyozh6KXEjKGqgKcFQAX5JHvifA00JOgK8MtLbgVFu1DHAD72vwCwXFQF+kr4WtFIwnQUaAQEByoWf5a/AqAwCBbgdgNsICHA7ALcREOB2AG6jiWdj4WgEmbHzPJukYm1+AT93yo7b4UpAx8lBnL13k2eTVDy7MsWlHa4lkBzM8myOit3VdS69D3BWwPLsHJZn54g99ngGncN5Yr+6dR/F1/VXmnI+h/EnD4m9u1LEi2s3eIZKIGwQlEISkgNZ1b3S0hcm32Q+p7K3lz7zCksHYQTEj/UiHI0Qe6+4ger2DpOvPKQhYNGDBMiaXixZSMKJr1UIIyCp7UVGGUuhEBIDx9W+XiRA24usSbRn+xCOtBC7sr6J6laJa2y1EKiArMpmJUA3AArsfUAQAW29PWiOtxG7ulVCZX2TyVevnGWusWkhhAC78nfqawdCCNDKmHkUlyTdatKTBNjtxfjRNJpiUWJbKR27EKOAoX6VzToFHrT8AQEERFNdiMgJYu+Xf2B3pcjke5ALIAXcCdDVP+P638jXkwpwso6XbZaOE/AnwGYvxjIpNLfHib3/vcxcOk4gnADWOpbzJ1T29iJ76TgBVwIicgKt3Z3E/rVXQfnrCpOvGzMAwOGNUGZ8FJD+7T5J9PepnlW3SkhfGiX2tzfvyausSEcSXSOnyLPuc8Mq33BrCzKXLwAAfleqWJtfcBqqIRwREEunUJi5Q33eljmCwoPbxH5+9Tq5To8VMHJ3muqbm5xAbnICALDx7qMwAhyVgJWXoNqftdrFkhlKn8SNB2TnVCP8PQ7od401/D9DAQFuB+A2AgKUC2VQMNp17RcYbZsNFOB2AG5DRYCfy4C2a5yqAD+RYJaLjgC7h4+8AKPcDBXgp1Kod2DCtLe9emQGYD83ZDoL1Dp6SQ1WDk0Fx+asfIlXjtNwPzhphMNGhp9nrwAi8RdKG0EILuGKmgAAAABJRU5ErkJggg==">
+  <meta name="referrer" content="no-referrer">
+  <title>PiAtlas — π’de sayını keşfet</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="5.7"/><path d="m15 15 4.3 4.3"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></symbol>
+    <symbol id="icon-focus" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M11 2c0 5.7-3.3 9-9 9 5.7 0 9 3.3 9 9 0-5.7 3.3-9 9-9-5.7 0-9-3.3-9-9Zm8 15v5m-2.5-2.5h5"/></symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4m2 4h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h1"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></symbol>
+    <symbol id="icon-brackets" viewBox="0 0 24 24"><path d="M8 5H4v14h4m8-14h4v14h-4m-7-4 6-6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" aria-label="PiAtlas ana sayfa"><span class="brand-mark" aria-hidden="true">π</span><span>Pi<span class="brand-accent">Atlas</span></span></a>
+      <button type="button" class="help-button" id="show-help"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg> Nasıl çalışır?</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="main-grid">
+      <section class="intro" aria-labelledby="title">
+        <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#icon-orbit"/></svg> π’NİN İLK 1 MİLYAR BASAMAĞI</div>
+        <h1 id="title">π’nin içinde<br><span>senin sayın.</span></h1>
+        <p class="lede">Doğum tarihin, telefon numaran ya da aklına gelen herhangi bir sayı. π’nin basamaklarında ara, yerini spiral üzerinde keşfet.</p>
+
+        <form id="search-form">
+          <fieldset id="search-scope" class="search-scope">
+            <legend>Arama aralığı</legend>
+            <label><input type="radio" name="scope" value="local" checked><span>10 milyon</span></label>
+            <label><input type="radio" name="scope" value="deep"><span><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg> 1 milyar</span></label>
+          </fieldset>
+          <label for="query">Aramak istediğin sayı</label>
+          <div class="search-field">
+            <svg class="icon field-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+            <input id="query" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="80" value="314159" placeholder="Örn. 14031996" aria-describedby="search-error">
+            <button class="submit" type="submit">π’de ara <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
+          <p class="search-error" id="search-error" role="alert" hidden></p>
+        </form>
+
+        <div class="examples" aria-label="Örnek aramalar">
+          <span>Dene</span>
+          <button type="button" data-query>14.03.1996</button>
+          <button type="button" data-query>123456</button>
+          <button type="button" id="surprise"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg> Sürpriz keşif</button>
+        </div>
+
+        <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> <span id="privacy-text">Arama tarayıcında yapılır.</span></p>
+      </section>
+
+      <figure class="plot" aria-labelledby="plot-title">
+        <figcaption>
+          <span id="plot-title"><svg class="icon" aria-hidden="true"><use href="#icon-orbit"/></svg> <span id="plot-mode">π SPİRALİ</span></span>
+          <span class="data-badge"><i></i><span id="plot-limit">1.000.000.000</span> BASAMAK</span>
+        </figcaption>
+        <div class="plot-body" id="plot-body">
+          <canvas id="spiral" aria-label="π’nin basamaklarını merkezden dışa doğru gösteren spiral"></canvas>
+          <div class="plot-tag" id="plot-tag" hidden><span id="plot-number"></span><small id="plot-position"></small></div>
+        </div>
+        <section class="digit-lens" id="digit-lens" aria-labelledby="lens-heading" hidden>
+          <div class="lens-instrument">
+            <svg class="icon" aria-hidden="true"><use href="#icon-focus"/></svg>
+            <h2 id="lens-heading">π, rakam rakam.</h2>
+            <p id="lens-range"></p>
+            <div class="digit-window"><div class="digit-strip" id="digit-strip" role="group" aria-label="Komşu π basamakları"></div></div>
+            <output id="digit-readout" aria-live="polite"></output>
+            <p class="lens-hint">Kaydır veya bir rakamı seç.</p>
+          </div>
+        </section>
+        <div class="plot-legend" id="plot-legend"><span></span><button type="button" id="open-lens" hidden>Basamaklara in <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button><span id="scale-legend">Logaritmik ölçek</span></div>
+        <div class="plot-controls" aria-label="Spiral yakınlaştırma">
+          <button type="button" id="zoom-in" aria-label="Yakınlaştır" title="Yakınlaştır"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          <button type="button" id="zoom-out" aria-label="Uzaklaştır" title="Uzaklaştır"><svg class="icon" aria-hidden="true"><use href="#icon-minus"/></svg></button>
+          <button type="button" id="zoom-reset" aria-label="Görünümü sıfırla" title="Görünümü sıfırla"><svg class="icon" aria-hidden="true"><use href="#icon-focus"/></svg></button>
+        </div>
+      </figure>
+    </div>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <h2 id="results-title">Keşif sonucu</h2>
+        <div class="results-actions">
+          <span class="result-state" id="result-state" role="status"></span>
+          <button class="help-button action" id="fly" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-focus"/></svg> Spiralde izle</button>
+          <button class="help-button action share-action" id="open-share" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-share"/></svg> Keşfi paylaş</button>
+        </div>
+      </div>
+      <div class="result-grid" id="result-grid" hidden>
+        <article class="result-card position-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> İLK EŞLEŞMENİN KONUMU</h3>
+          <p class="position-value"><span id="position"></span> <small>basamak</small></p>
+          <p class="card-note" id="occurrences"></p>
+          <button class="help-button action count-all" id="count-all" type="button" hidden>Tüm eşleşmeleri say</button>
+        </article>
+        <article class="result-card sequence-card">
+          <div class="card-heading">
+            <h3><svg class="icon" aria-hidden="true"><use href="#icon-brackets"/></svg> BASAMAK KOMŞULUĞU</h3>
+            <button type="button" id="copy" class="copy-button" aria-label="Basamak dizisini kopyala" title="Basamak dizisini kopyala"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+          </div>
+          <div id="sequence" class="sequence"><span id="before"></span><mark id="match"></mark><span id="after"></span></div>
+          <p class="card-note" id="sequence-note">Aradığın sayı ve çevresindeki π basamakları</p>
+        </article>
+      </div>
+      <div class="empty-result" id="empty-result" hidden>
+        <p id="empty-note"></p>
+        <div id="deeper-option" hidden>
+          <p id="deeper-privacy">Geniş arama tarayıcında π verisi indirir.</p>
+          <button type="button" class="help-button action share-action" id="search-deeper" aria-describedby="deeper-privacy">1 milyarda ara <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><span class="footer-mark" aria-hidden="true">π</span> <span>3,14159265358979323846…</span><span class="footer-name">PiAtlas</span></footer>
+  </main>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <div class="dialog-heading">
+      <h2 id="help-title">PiAtlas nasıl çalışır?</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Kapat" title="Kapat" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+    </div>
+    <p>PiAtlas, π’nin virgülden sonraki ilk 1 milyar basamağında tarayıcı üzerinden arama yapar. İlk 10 milyonu tarayan hızlı modu da seçebilirsin. Virgülden sonraki ilk rakam olan 1, birinci basamaktır.</p>
+    <p>Doğum tarihini veya telefon numaranı yazarken boşluk, kısa çizgi, parantez ve nokta kullanabilirsin. Başındaki sıfırlar korunur.</p>
+    <p>Spiral ilk basamaktan başlayıp dışa doğru ilerler. Logaritmik ölçek sayesinde başlangıca yakın basamaklar daha geniş aralıklarla görünür. İşaret, aranan dizinin ilk eşleşmesinin başlangıcını gösterir.</p>
+    <p>Spiralde izle düğmesiyle eşleşmeye uçabilir, basamak merceğinde komşu rakamları keşfedebilirsin. Keşif kartında sayı ve tam konum varsayılan olarak gizlenir.</p>
+    <p>Bir milyar basamaklık veri <a href="https://stuff.mit.edu/afs/sipb/contrib/pi/" target="_blank" rel="noopener noreferrer">MIT arşivinden</a> alındı.</p>
+  </dialog>
+  <dialog id="share" class="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-heading">
+      <h2 id="share-title">Keşif kartın</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Kapat" title="Kapat" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+    </div>
+    <canvas id="share-image" width="1080" height="1350" role="img" aria-label="Keşif kartı önizlemesi"></canvas>
+    <label class="share-choice"><input type="checkbox" id="share-exact"> Sayıyı ve tam konumu göster</label>
+    <div class="share-buttons">
+      <button class="help-button action" id="card-color" type="button">Renk değiştir</button>
+      <button class="help-button action" id="download-share" type="button">PNG indir</button>
+      <button class="help-button action share-action" id="send-share" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-share"/></svg> Paylaş</button>
+    </div>
+    <output id="share-feedback" aria-live="polite"></output>
+  </dialog>
+</body>
+</html>
