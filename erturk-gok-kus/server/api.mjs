@@ -105,7 +105,7 @@ function readCockpitSnapshot(value){
   const ranges={x:12000,y:15000,z:12000,yaw:10,pitch:10,roll:10,vY:500,speed:2200,throttle:1,elapsed:1e9,
     engineHealth:1,gearPosition:1,flapPosition:1,flapStep:20,spoilerPosition:1,missingWing:1,wingFlex:2,
     aileron:2,phase:20,landings:1e6,windX:100,windZ:100,downdraft:100,landingBounces:100,
-    touchdownAt:1e9,touchdownForce:10};
+    touchdownAt:1e9,touchdownForce:10,brakeTemperature:1500,tireWear:1,wheelSlip:1,buffet:1,engineN1:110};
   const values={};
   for(const [key,limit] of Object.entries(ranges)){
     const number=value.values[key];
@@ -114,7 +114,16 @@ function readCockpitSnapshot(value){
   if(!["x","y","z","yaw","pitch","roll","vY","speed","throttle","elapsed"].every(key=>Object.hasOwn(values,key))||
       values.speed<0||values.throttle<0||values.elapsed<0)return null;
   for(const key of ["gearDown","flaps","engineFire","rolling","landingSettled","landingLamps",
-    "navigationLamps","flightControlFault","emergencyLanding","parkingBrake"])values[key]=value.values[key]===true;
+    "navigationLamps","flightControlFault","emergencyLanding","parkingBrake","realismPack","antiSkid"])
+    values[key]=Object.hasOwn(value.values,key)?value.values[key]===true:["realismPack","antiSkid"].includes(key);
+  for(const key of ["tireWear","wheelSlip","buffet","engineN1"])if(Object.hasOwn(values,key))values[key]=Math.max(0,values[key]);
+  let gear=null;
+  if(value.gear&&["compression","rate","rotation","wheelSpeed","contactAt"].every(key=>Number.isFinite(value.gear[key]))){
+    const item=value.gear;
+    if(item.compression>=0&&item.compression<=1&&Math.abs(item.rate)<=25&&Math.abs(item.rotation)<=7&&
+        item.wheelSpeed>=0&&item.wheelSpeed<=10000&&item.contactAt>=0&&item.contactAt<=1e9)gear={
+      compression:item.compression,rate:item.rate,rotation:item.rotation,wheelSpeed:item.wheelSpeed,contactAt:item.contactAt};
+  }
   let frame=null;
   if(value.frame){
     const item=value.frame;
@@ -142,7 +151,7 @@ function readCockpitSnapshot(value){
     running:value.robin.running===true,coldStart:value.robin.coldStart===true,
     starter:Math.max(0,Math.min(2,Number(value.robin.starter)||0)),
     rpm:Math.max(0,Math.min(5000,Number(value.robin.rpm)||0)),trim:Math.max(-10,Math.min(10,Number(value.robin.trim)||0))}:null;
-  return {plane:plane.id,design:plane.design??null,paint:plane.paint??null,livery:plane.livery??"",values,frame,aero,load,robin,
+  return {plane:plane.id,design:plane.design??null,paint:plane.paint??null,livery:plane.livery??"",values,frame,aero,load,robin,gear,
     mode:value.mode,practice:false,fuel:Number.isFinite(value.fuel)?Math.max(0,Math.min(1e7,value.fuel)):null,
     ended:["","crash","rough","edge","complete","arrived"].includes(value.ended)?value.ended:"",
     detailed:value.detailed===true,paused:value.paused===true,
