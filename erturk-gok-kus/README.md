@@ -5,6 +5,7 @@
 1.657 uçak, dünya haritası, kabin, şehir ve uzay uçuşları bulunan Türkçe tarayıcı oyunu.
 Bu sürümde yenilenen hangar, gün batımı / yağmur / gece uçuşları ve F2 fotoğraf modu bulunur.
 Gelişmiş gerçekçilik paketi motor gecikmesini, fren sıcaklığını, lastik tutuşunu ve süspansiyonu modeller.
+Kokpit simülasyonu; alt gösterge paneli, sade uçuş şeridi, altı kamera ve yakınlaştırma içerir.
 Modül dosyaları ve açıklamaları `source/` klasöründedir.
 Uçuş ayarlarında otomatik çarpışma eğlence modu açılıp kapatılabilir.
 Uçak görselleri ve uçuş değerleri oyun için sadeleştirilmiştir.
@@ -13,6 +14,7 @@ Uçak görselleri ve uçuş değerleri oyun için sadeleştirilmiştir.
 
 GitHub Pages bağlantısını aç, bir uçak seç ve uçuşu başlat. W/S gaz, ok tuşları uçuş,
 G iniş takımı, V flap, B fren, C kamera, F2 fotoğraf, Esc duraklatma.
+1–6 kamera açıları, F3 bilgi şeridi, Home bakışı sıfırlama, + / − yakınlaştırma.
 Tüm kontroller oyunun Kontroller menüsündedir. Kayıtlar tarayıcıda tutulur.
 
 ## Çok oyunculu sunucu
